@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="32dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Help"
+            android:layout_marginTop="6dp"
+            android:text="@string/intro"
+            android:textSize="14sp" />
+
+        <!-- 1. API 키 -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_key" />
+
+        <EditText
+            android:id="@+id/apiKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:hint="@string/hint_key"
+            android:importantForAutofill="no"
+            android:inputType="textPassword"
+            android:singleLine="true" />
+
+        <CheckBox
+            android:id="@+id/showKey"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/show_key" />
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/help_key" />
+
+        <!-- 2. 용어 목록 -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_terms" />
+
+        <EditText
+            android:id="@+id/terms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top|start"
+            android:hint="@string/hint_terms"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine"
+            android:minLines="8" />
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/help_terms" />
+
+        <!-- 고급 -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_models"
+            android:textSize="15sp" />
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/label_stt" />
+
+        <EditText
+            android:id="@+id/sttModel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textSize="14sp" />
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/label_llm" />
+
+        <EditText
+            android:id="@+id/llmModel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textSize="14sp" />
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/help_models" />
+
+        <Button
+            android:id="@+id/save"
+            style="@style/Wide"
+            android:layout_marginTop="20dp"
+            android:text="@string/save" />
+
+        <TextView
+            android:id="@+id/saveStatus"
+            style="@style/Help" />
+
+        <!-- 3. 권한 -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_perms" />
+
+        <Button
+            android:id="@+id/permMic"
+            style="@style/Wide" />
+
+        <Button
+            android:id="@+id/permNotif"
+            style="@style/Wide" />
+
+        <Button
+            android:id="@+id/permOverlay"
+            style="@style/Wide" />
+
+        <Button
+            android:id="@+id/permAccess"
+            style="@style/Wide" />
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/help_access" />
+
+        <Button
+            android:id="@+id/appInfo"
+            style="@style/Wide"
+            android:text="@string/app_info" />
+
+        <Button
+            android:id="@+id/permBattery"
+            style="@style/Wide" />
+
+        <!-- 4. 버블 -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_bubble" />
+
+        <Button
+            android:id="@+id/bubble"
+            style="@style/Wide" />
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/help_bubble" />
+
+        <TextView
+            style="@style/Help"
+            android:layout_marginTop="28dp"
+            android:text="@string/privacy" />
+    </LinearLayout>
+</ScrollView>

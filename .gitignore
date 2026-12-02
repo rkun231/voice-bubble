@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+
+# 설치 파일(저장소 대신 Releases 로 나눠 줍니다)
+*.apk
