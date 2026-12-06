@@ -27,7 +27,7 @@
             android:text="@string/intro"
             android:textSize="14sp" />
 
-        <!-- 1. API 키 -->
+        <!-- 1. Groq API 키 -->
         <TextView
             style="@style/Section"
             android:text="@string/section_key" />
@@ -52,10 +52,133 @@
             style="@style/Help"
             android:text="@string/help_key" />
 
-        <!-- 2. 용어 목록 -->
+        <!-- 2. 받아쓰기와 다듬기 -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_dictation" />
+
+        <TextView
+            style="@style/Label"
+            android:layout_marginTop="0dp"
+            android:text="@string/label_lang" />
+
+        <RadioGroup
+            android:id="@+id/lang"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/langAuto"
+                style="@style/Choice"
+                android:text="@string/lang_auto" />
+
+            <RadioButton
+                android:id="@+id/langKo"
+                style="@style/Choice"
+                android:text="@string/lang_ko" />
+
+            <RadioButton
+                android:id="@+id/langEn"
+                style="@style/Choice"
+                android:text="@string/lang_en" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/help_lang" />
+
+        <CheckBox
+            android:id="@+id/refineOn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/refine_on"
+            android:textSize="15sp" />
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/help_refine" />
+
+        <TextView
+            style="@style/Label"
+            android:text="@string/label_engine" />
+
+        <RadioGroup
+            android:id="@+id/engine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/engineGroq"
+                style="@style/Choice"
+                android:text="@string/engine_groq" />
+
+            <RadioButton
+                android:id="@+id/engineClaude"
+                style="@style/Choice"
+                android:text="@string/engine_claude" />
+        </RadioGroup>
+
+        <!-- Claude를 골랐을 때만 보인다 -->
+        <LinearLayout
+            android:id="@+id/claudeBlock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Label"
+                android:text="@string/label_claude_key" />
+
+            <EditText
+                android:id="@+id/claudeKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:hint="@string/hint_claude_key"
+                android:importantForAutofill="no"
+                android:inputType="textPassword"
+                android:singleLine="true" />
+
+            <CheckBox
+                android:id="@+id/showClaudeKey"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/show_key" />
+
+            <TextView
+                style="@style/Help"
+                android:text="@string/help_claude_key" />
+        </LinearLayout>
+
+        <!-- 3. 내 분야와 단어장 -->
         <TextView
             style="@style/Section"
             android:text="@string/section_terms" />
+
+        <TextView
+            style="@style/Label"
+            android:layout_marginTop="0dp"
+            android:text="@string/label_field" />
+
+        <EditText
+            android:id="@+id/field"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_field"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:singleLine="true" />
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/help_field" />
+
+        <TextView
+            style="@style/Label"
+            android:text="@string/label_terms" />
 
         <EditText
             android:id="@+id/terms"
@@ -70,6 +193,58 @@
         <TextView
             style="@style/Help"
             android:text="@string/help_terms" />
+
+        <!-- 4. 다듬기 규칙 -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_rules" />
+
+        <EditText
+            android:id="@+id/rules"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top|start"
+            android:hint="@string/hint_rules"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/loadRules"
+            style="@style/Wide"
+            android:text="@string/load_rules" />
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/help_rules" />
+
+        <!-- 5. 버블 크기 -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_size" />
+
+        <RadioGroup
+            android:id="@+id/size"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/sizeSmall"
+                style="@style/Choice"
+                android:text="@string/size_small" />
+
+            <RadioButton
+                android:id="@+id/sizeNormal"
+                style="@style/Choice"
+                android:text="@string/size_normal" />
+
+            <RadioButton
+                android:id="@+id/sizeLarge"
+                style="@style/Choice"
+                android:text="@string/size_large" />
+        </RadioGroup>
 
         <!-- 고급 -->
         <TextView
@@ -105,6 +280,19 @@
 
         <TextView
             style="@style/Help"
+            android:text="@string/label_claude_model" />
+
+        <EditText
+            android:id="@+id/claudeModel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textSize="14sp" />
+
+        <TextView
+            style="@style/Help"
             android:text="@string/help_models" />
 
         <Button
@@ -117,7 +305,7 @@
             android:id="@+id/saveStatus"
             style="@style/Help" />
 
-        <!-- 3. 권한 -->
+        <!-- 6. 권한 -->
         <TextView
             style="@style/Section"
             android:text="@string/section_perms" />
@@ -151,7 +339,7 @@
             android:id="@+id/permBattery"
             style="@style/Wide" />
 
-        <!-- 4. 버블 -->
+        <!-- 7. 버블 -->
         <TextView
             style="@style/Section"
             android:text="@string/section_bubble" />

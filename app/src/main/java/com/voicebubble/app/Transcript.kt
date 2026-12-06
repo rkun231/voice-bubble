@@ -33,6 +33,9 @@ object Transcript {
         Regex("""(MBC|KBS|SBS|YTN|JTBC|MBN|연합)\s*뉴스\s*[가-힣]{2,4}\s*(입니다|이었습니다|였습니다)[.!]*$"""),
         Regex("""자막\s*(제공|제작)[^.!?]*[.!]*$"""),
         Regex("""다음\s*(영상|시간)에\s*(서\s*)?(만나요|뵙겠습니다|만나겠습니다)[.!]*$"""),
+        // 영어로 받아쓸 때 흔한 것
+        Regex("""(?i)(thank\s+you|thanks)\s+(so\s+much\s+)?for\s+watching[.!]*$"""),
+        Regex("""(?i)please\s+(like\s+and\s+)?subscribe[^.!?]*[.!]*$"""),
     )
 
     fun stripHallucinations(text: String): String {

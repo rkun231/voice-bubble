@@ -79,6 +79,11 @@ class BubbleService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
+        if (intent?.action == ACTION_RESIZE) {
+            // 설정에서 버블 크기를 바꿨을 때. 버블이 없으면(꺼져 있으면) 아무것도 하지 않고 끝낸다.
+            if (bubble != null) resize() else if (!running) stopSelf()
+            return START_NOT_STICKY
+        }
         if (!goForeground()) {
             stopSelf()
             return START_NOT_STICKY
@@ -162,7 +167,7 @@ class BubbleService : Service() {
     // ───────────── 버블 창 ─────────────
 
     private fun showBubble() {
-        val size = dp(76)
+        val size = dp(Prefs(this).bubbleDp)
         params = WindowManager.LayoutParams(
             size,
             size,
@@ -182,6 +187,20 @@ class BubbleService : Service() {
         view.setOnTouchListener(TouchHandler())
         wm.addView(view, params)
         bubble = view
+    }
+
+    /** 가운데 자리는 그대로 두고 크기만 바꾼다 */
+    private fun resize() {
+        val view = bubble ?: return
+        val size = dp(Prefs(this).bubbleDp)
+        if (size == params.width) return
+        params.x += (params.width - size) / 2
+        params.y += (params.height - size) / 2
+        params.width = size
+        params.height = size
+        clampPosition()
+        runCatching { wm.updateViewLayout(view, params) }
+        savePosition()
     }
 
     private fun screenSize(): Pair<Int, Int> =
@@ -410,6 +429,7 @@ class BubbleService : Service() {
 
     companion object {
         const val ACTION_STOP = "com.voicebubble.app.STOP"
+        const val ACTION_RESIZE = "com.voicebubble.app.RESIZE"
         private const val CHANNEL_ID = "bubble"
         private const val NOTIFICATION_ID = 1
         private const val MIN_RECORD_MS = 500L
