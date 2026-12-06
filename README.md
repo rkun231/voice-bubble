@@ -180,6 +180,10 @@ PC에 Wi-Fi와 블루투스가 있어야 하고, 폰은 **다운로드** 폴더(
 가족 폰에도 같은 설치 파일(`VoiceBubble-v2.apk`)로 깔 수 있습니다. 그 폰을 옆에 두고 하는 것이 가장 쉽습니다.
 
 - **안드로이드 8 이상 폰**(갤럭시 등)만 됩니다. 아이폰이면 이 폴더의 `ios\단축어 만들기.md`(Scriptable 앱 + 단축어)를 따르세요.
+- **멀리 있는 가족이 혼자 깔게 하려면**: `VoiceBubble-v2.apk`와 이 폴더의 **`받아쓰기 버블 설치 안내.pdf`**(폰 화면 크기 안내서)를 함께 구글 드라이브로 공유합니다(아래 1번의 '멀리 있으면').
+  - 안내서에서는 가족이 **자기 구글 계정으로 Groq 키를 직접** 만듭니다. 그래서 아래 3번(내 계정으로 키 만들어 주기)은 하지 않습니다.
+  - 안내서에는 보안 기능을 잠깐 끄는 방법도 들어 있습니다. 그래서 맨 앞에 "가족이 드라이브로 보내 준 이 앱에만, 통화 중에는 하지 않기, 끝나면 다시 켜기" 약속을 적어 두었습니다.
+  - 막히면 안내서 맨 끝 '그 밖의 일'대로 화면 사진을 받아서 도와줍니다. 안내서가 '통화 중에는 설치하지 말라'고 가르치므로, 전화로 같이 하면서 보안 기능을 끄게 하지는 않습니다.
 
 1. **설치 파일 옮기기**
    - 폰이 옆에 있으면: USB 케이블로 PC에 연결해 `VoiceBubble-v2.apk`를 그 폰의 **Download** 폴더에 넣습니다(위 2번의 방법 C).
@@ -244,7 +248,7 @@ PC에 Wi-Fi와 블루투스가 있어야 하고, 폰은 **다운로드** 폴더(
 ## 개발자용 메모
 
 - Kotlin, minSdk 26 (Android 8.0) / targetSdk 35, 외부 라이브러리는 OkHttp·코루틴뿐입니다.
-- 설치가 막히는 까닭(2026-12-06 엄마 폰에서 겪음):
+- 설치가 막히는 까닭(2026-12-06 가족 폰에서 겪음):
   - 구글 Play 프로텍트의 강화된 사기 방지(EFP)가 2025-09부터 한국에서 켜졌습니다.
   - 브라우저·메신저·파일 관리자로 받은 앱 가운데 접근성(`AccessibilityService`), 문자 읽기·받기, 알림 읽기를 선언한 앱의 설치를 자동으로 막습니다.
   - 이 앱은 `InsertService`(접근성) 때문에 걸립니다.
@@ -264,3 +268,7 @@ PC에 Wi-Fi와 블루투스가 있어야 하고, 폰은 **다운로드** 폴더(
   `JAVA_HOME=D:\buildtools\jdk17\…`, `GRADLE_USER_HOME=D:\buildtools\gradle-home`으로
   `gradlew testReleaseUnitTest assembleRelease`를 돌립니다. (`local.properties`는 `sdk.dir=D:/buildtools/android-sdk`)
 - 같은 PC의 디버그 키로 서명하므로 다시 빌드해도 지우지 않고 덮어 설치(업데이트)됩니다.
+- 가족용 안내서 `받아쓰기 버블 설치 안내.pdf`는 같은 이름의 `.html`에서 만듭니다. HTML을 고치면 PDF도 다시 만듭니다.
+  HTML을 영문 경로(예: `C:\temp\guide.html`)에 복사한 뒤 엣지로 인쇄합니다. 쪽 크기(100×178mm)는 HTML의 `@page`에 들어 있습니다.
+  `msedge.exe --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=C:\temp\guide.pdf file:///C:/temp/guide.html`
+  (`msedge.exe`는 `C:\Program Files (x86)\Microsoft\Edge\Application\`에 있습니다. 만든 PDF를 이 폴더에 같은 이름으로 넣습니다.)
