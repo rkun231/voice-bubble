@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>받아쓰기 버블 사용법 (안드로이드)</title>
+<!--
+  안드로이드 받아쓰기 버블 2판을 매일 쓰는 법입니다. 설치는 '받아쓰기 버블 설치 안내.html'에 있습니다.
+  이 파일을 고친 뒤 PDF를 다시 만듭니다(README 개발자용 메모).
+  모양은 설치 안내와 맞췄습니다. 페이지 크기는 폰 화면에 맞춘 100mm x 178mm입니다.
+  버블 색, 화면 글자, 오류 문장은 2판 코드(BubbleService.kt, MainActivity.kt, strings.xml)에 맞췄습니다(2026-12-07).
+-->
+<style>
+  @page { size: 100mm 178mm; margin: 8mm 7mm 10mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    font-size: 11.5pt; line-height: 1.6; color: #1f2933;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .cover { padding-top: 8mm; }
+  .tag {
+    display: inline-block; font-size: 10pt; font-weight: 700; color: #fff;
+    background: #1f2933; border-radius: 99px; padding: 0.4mm 3mm;
+  }
+  h1 { font-size: 23pt; line-height: 1.25; margin: 4mm 0 3mm; letter-spacing: -0.5pt; }
+  .lead { font-size: 12.5pt; margin-bottom: 5mm; }
+  h2 {
+    break-before: page; font-size: 16pt; line-height: 1.3; margin: 0 0 3.5mm;
+    padding-bottom: 2mm; border-bottom: 2.2px solid #1f2933; letter-spacing: -0.3pt;
+  }
+  h2 .no {
+    display: inline-block; width: 7.5mm; height: 7.5mm; line-height: 7.5mm; text-align: center;
+    border-radius: 50%; background: #2554c7; color: #fff; font-size: 12pt; margin-right: 2mm;
+  }
+  h3 { font-size: 12.5pt; margin: 4.5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  .b {
+    display: inline-block; border: 1.4px solid #1f2933; border-radius: 99px;
+    padding: 0 2.3mm; margin: 0.3mm 0; font-weight: 700; line-height: 1.5;
+    background: #fff; white-space: nowrap;
+  }
+  .to { color: #6b7280; margin: 0 0.8mm; }
+  .f {
+    font-family: Consolas, "Malgun Gothic", monospace; font-size: 10.5pt;
+    background: #eef0f3; border-radius: 1mm; padding: 0 1mm;
+  }
+  ol.steps { list-style: none; margin: 0 0 2mm; padding: 0; counter-reset: s; }
+  ol.steps > li {
+    counter-increment: s; position: relative; padding-left: 8.5mm; margin: 0 0 3mm;
+    break-inside: avoid;
+  }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 0.4mm;
+    width: 6.2mm; height: 6.2mm; line-height: 6.2mm; border-radius: 50%;
+    background: #1f2933; color: #fff; font-size: 10pt; font-weight: 700; text-align: center;
+  }
+  ul { margin: 1mm 0 2.5mm; padding-left: 5mm; }
+  ul li { margin-bottom: 1.2mm; }
+  .box { border-radius: 2.5mm; padding: 3mm 3.5mm; margin: 3mm 0; break-inside: avoid; }
+  .box > :last-child { margin-bottom: 0; }
+  .box .t { font-weight: 700; font-size: 12pt; margin-bottom: 1.5mm; }
+  .warn { background: #fff5e0; border: 1.6px solid #e8a317; }
+  .case { background: #f3f5f8; border: 1.2px solid #cfd5dd; }
+  .ok { background: #eaf6ee; border: 1.6px solid #2e9d58; }
+  .note { font-size: 10pt; color: #4b5563; margin-top: 1mm; }
+  .road {
+    list-style: none; padding: 0; margin: 1mm 0 0; font-size: 10.5pt;
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 4mm;
+  }
+  .road li { padding: 1.2mm 0; border-bottom: 1px dashed #cfd5dd; margin: 0; }
+  .road li b { display: inline-block; width: 5mm; color: #2554c7; }
+  .sym { font-family: "Segoe UI Symbol", "Malgun Gothic", sans-serif; }
+  .dot {
+    display: inline-block; width: 3.4mm; height: 3.4mm; border-radius: 50%;
+    margin-right: 1.2mm; vertical-align: -0.5mm; border: 1px solid rgba(0, 0, 0, 0.15);
+  }
+  .colors { list-style: none; padding: 0; margin: 2mm 0 3mm; }
+  .colors li {
+    display: flex; gap: 2mm; padding: 1.6mm 0; border-bottom: 1px solid #e3e7ec; margin: 0;
+    break-inside: avoid;
+  }
+  .colors li .name { flex: 0 0 15mm; font-weight: 700; white-space: nowrap; }
+  .fix { border: 1.2px solid #cfd5dd; border-radius: 2.5mm; padding: 2mm 2.8mm; margin: 0 0 2mm; break-inside: avoid; }
+  .fix .q { font-weight: 700; margin-bottom: 0.6mm; font-size: 11pt; }
+  .fix .a { margin: 0; font-size: 10.5pt; line-height: 1.5; }
+  .glossary {
+    background: #eef0f3; border-radius: 1.5mm; padding: 2mm 3mm; margin: 1.5mm 0 1mm;
+    white-space: pre-line; font-size: 11pt;
+  }
+  .ex { border: 1.2px solid #cfd5dd; border-radius: 2.5mm; padding: 2.2mm 3mm; margin: 0 0 2.5mm; break-inside: avoid; }
+  .ex p { margin: 0; }
+  .ex p + p { margin-top: 1.2mm; }
+  .lab {
+    display: inline-block; font-size: 9pt; font-weight: 700; border-radius: 99px;
+    padding: 0 2mm; margin-right: 1.5mm; vertical-align: 0.3mm;
+  }
+  .say .lab { background: #eef0f3; color: #4b5563; }
+  .got .lab { background: #2e9d58; color: #fff; }
+  .got { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <span class="tag">안드로이드 폰</span>
+  <h1>받아쓰기 버블<br>사용법</h1>
+  <p class="lead">말하면 글자로 바꿔 주는 앱이에요. 화면에 떠 있는 동그란 버튼(버블)을 누르고 말하면, 지금 쓰고 있는 입력 칸에 글자가 들어가요.</p>
+
+  <div class="box case">
+    <div class="t">한눈에 보기</div>
+    <ol class="steps">
+      <li>글을 쓸 <b>입력 칸</b>을 눌러요.</li>
+      <li>버블을 누르고 <b>빨강</b>이 되면 말해요.</li>
+      <li>다 말했으면 버블을 <b>다시</b> 눌러요.</li>
+      <li>입력 칸에 <b>글자가 들어가면</b> 끝이에요.</li>
+    </ol>
+  </div>
+
+  <p><span class="b">이렇게 생긴 글자</span>는 화면에서 찾아 누를 버튼이에요.</p>
+</section>
+
+<h2>차례</h2>
+<ol class="road">
+  <li><b>1</b>한 번 써 보기</li>
+  <li><b>2</b>버블 색과 다루기</li>
+  <li><b>3</b>이렇게 말해요</li>
+  <li><b>4</b>단어장 고치기</li>
+  <li><b>5</b>설정 바꾸기</li>
+  <li><b>6</b>이럴 땐 이렇게</li>
+</ol>
+<p style="margin-top:4mm">맨 끝에는 <b>알아 두기</b>가 있어요. 한 번은 꼭 읽어 주세요.</p>
+<div class="box case">
+  <div class="t">이 안내는</div>
+  <p>설치와 허락(권한) 켜기를 마친 뒤에 보는 <b>사용법</b>이에요. 아직이면 '받아쓰기 버블 설치 안내'부터 해요.</p>
+</div>
+
+<h2><span class="no">1</span>한 번 써 보기</h2>
+<ol class="steps">
+  <li>카카오톡, 문자, 메일에서 글을 쓸 <b>입력 칸</b>을 눌러요. 커서가 깜빡이면 돼요.</li>
+  <li>버블을 눌러요. <b>빨갛게</b> 바뀌면 평소처럼 말해요.</li>
+  <li>다 말했으면 버블을 <b>다시</b> 눌러요. <b>노랗게</b> 바뀌어요. 글자로 바꾸는 중이에요.</li>
+  <li>몇 초 뒤 입력 칸에 <b>글자가 들어가요</b>. 버블은 잠깐 <b>초록</b>이 됐다가 회색으로 돌아가요.</li>
+  <li>글자가 안 들어가고 버블이 잠깐 <b>주황</b>이 되면 복사만 된 거예요. 입력 칸을 길게 눌러 <span class="b">붙여넣기</span>를 해요.</li>
+</ol>
+<div class="box ok">
+  <div class="t">글이 들어갔으면 성공이에요</div>
+  <p>마음에 안 드는 곳은 손으로 고치면 돼요.</p>
+</div>
+<ul>
+  <li>노랑일 때 버블을 누르면 <b>취소</b>돼요.</li>
+  <li>한 번에 <b>15분</b>까지 말할 수 있어요. 넘으면 저절로 멈추고 글자로 바꿔요.</li>
+</ul>
+
+<h2><span class="no">2</span>버블 색과 다루기</h2>
+<h3>버블 색이 알려 주는 것</h3>
+<ul class="colors">
+  <li><span class="name"><span class="dot" style="background:#37474f"></span>회색</span><span>기다려요. 누르면 녹음 시작</span></li>
+  <li><span class="name"><span class="dot" style="background:#e53935"></span>빨강</span><span>녹음 중. 누르면 녹음 끝</span></li>
+  <li><span class="name"><span class="dot" style="background:#fbc02d"></span>노랑</span><span>글자로 바꾸는 중. 누르면 취소</span></li>
+  <li><span class="name"><span class="dot" style="background:#43a047"></span>초록</span><span>입력 칸에 넣었어요</span></li>
+  <li><span class="name"><span class="dot" style="background:#fb8c00"></span>주황</span><span>복사만 했어요. 길게 눌러 <span class="b">붙여넣기</span></span></li>
+</ul>
+<p class="note">초록과 주황은 1초쯤 보였다가 회색으로 돌아가요.</p>
+<h3>버블 다루기</h3>
+<ul>
+  <li><b>옮기기</b>: 끌어서 옮겨요. 자리를 기억해요.</li>
+  <li><b>크기</b>: 앱의 <b>버블 크기</b>에서 고르고 <span class="b">저장</span>을 눌러요. 바로 바뀌어요.</li>
+  <li><b>끄기</b>: 앱이나 알림창의 <span class="b">버블 끄기</span>를 눌러요.</li>
+  <li><b>다시 켜기</b>: 앱을 열고 <span class="b">버블 켜기</span>를 눌러요.</li>
+  <li><b>폰을 껐다 켜면</b>: 앱을 한 번 열면 다시 나와요.</li>
+</ul>
+
+<h2><span class="no">3</span>이렇게 말해요</h2>
+<ul>
+  <li>평소 말하듯 또박또박 말해요. <b>'음', '어'</b> 같은 말은 저절로 빠져요.</li>
+  <li>말하다 고치면 <b>고친 말만</b> 남아요.</li>
+  <li>날짜, 시간, 돈, 조문, 사건번호는 <b>숫자</b>로 적어요. '한 번', '두 사람' 같은 말은 그대로 둬요.</li>
+  <li>질문을 말해도 <b>대답하지 않고</b> 그대로 적어요.</li>
+  <li>한 번에 너무 길게 말하지 말고 나눠서 말해요.</li>
+</ul>
+<h3>이렇게 바뀌어요</h3>
+<div class="ex">
+  <p class="say"><span class="lab">말한 것</span>음 소멸 시요가 언제 완성되는지 어 알려 줄래</p>
+  <p class="got"><span class="lab">적힌 것</span>소멸시효가 언제 완성되는지 알려 줄래?</p>
+</div>
+<div class="ex">
+  <p class="say"><span class="lab">말한 것</span>어 피고 측 준비 서면은 삼월 오일까지 아 아니 삼월 칠일까지 내면 돼요</p>
+  <p class="got"><span class="lab">적힌 것</span>피고 측 준비서면은 3월 7일까지 내면 돼요.</p>
+</div>
+<div class="ex">
+  <p class="say"><span class="lab">말한 것</span>이천이십오 가합 천이백삼십사 사건 기일이 언제예요</p>
+  <p class="got"><span class="lab">적힌 것</span>2025가합1234 사건 기일이 언제예요?</p>
+</div>
+<p class="note">첫 번째는 단어장에 '소멸시효'를 적어 둔 경우예요(4번). 띄어쓰기가 조금 달라도 맞춤법에 맞으면 괜찮아요. '알려 줄래'와 '알려줄래'는 둘 다 맞아요.</p>
+
+<h2><span class="no">4</span>단어장 고치기</h2>
+<p>이름이나 전문 용어가 자꾸 틀리게 적히면 <b>단어장</b>에 적어요. 한 번 적어 두면 받아쓸 때마다 저절로 써요. 그래서 <b>낱말을 더하거나 고칠 때만</b> 들어가면 돼요.</p>
+<ol class="steps">
+  <li>앱 목록에서 <span class="b">받아쓰기 버블</span>을 열어요.</li>
+  <li><b>3. 내 분야와 단어장</b>에 있는 <b>단어장</b> 칸을 눌러 고쳐요.</li>
+  <li>화면을 내려 <span class="b">저장</span>을 눌러요. 그 밑에 <b><span class="sym">✓</span> Groq 키 확인 완료</b>와 <b>바로 쓸 수 있어요</b>가 보이면 끝이에요.</li>
+</ol>
+<h3>적는 법</h3>
+<div class="glossary">소멸시효 &lt;- 소멸 시요, 소멸 시호
+가압류 &lt;- 가 압류
+준비서면
+홍길동</div>
+<ul>
+  <li>한 줄에 하나씩 적어요.</li>
+  <li>화살표(<span class="f">&lt;-</span>) 왼쪽은 <b>바르게 쓸 말</b>, 오른쪽은 <b>잘못 적히는 말</b>이에요. 여러 개면 쉼표로 나눠요.</li>
+  <li>잘못 적히는 말을 모르면 바른 말만 적어도 돼요.</li>
+  <li><b>자주 틀리는 말을 위쪽에</b> 적어요. 위쪽 몇 개는 받아쓸 때 힌트로도 써요.</li>
+  <li><span class="f">#</span>으로 시작하는 줄은 메모로 보고 건너뛰어요.</li>
+</ul>
+<p class="note">PC와 아이폰 받아쓰기도 같은 모양이라 그대로 붙여 넣어도 돼요.</p>
+
+<h2><span class="no">5</span>설정 바꾸기</h2>
+<p>보통은 안 바꿔도 돼요. 바꿀 때는 앱을 열어 고친 뒤, 화면을 내려 <span class="b">저장</span>을 눌러요.</p>
+<div class="fix"><p class="q">말하는 언어</p><p class="a">처음 값은 <b>한국어</b>예요. 영어로만 말할 때는 영어, 어느 쪽일지 모를 때는 자동.</p></div>
+<div class="fix"><p class="q">AI로 다듬기</p><p class="a">켜 두는 게 좋아요. 끄면 더 빠르지만 단어장 바꾸기와 '음', '어' 빼기만 해요.</p></div>
+<div class="fix"><p class="q">다듬기 엔진</p><p class="a">처음 값 <b>Groq (빠름)</b> 그대로 둬요. Claude (꼼꼼함)는 Claude 키가 따로 필요하고 쓴 만큼 돈이 들어요.</p></div>
+<div class="fix"><p class="q">내 분야</p><p class="a">처음 값은 <b>법률</b>이에요. 그 분야 낱말 쪽으로 고쳐요. 법률 일이 아니면 지워서 비워요.</p></div>
+<div class="fix"><p class="q">다듬기 규칙</p><p class="a">비워 두면 기본 규칙을 써요. 그대로 두세요. 기본 규칙을 불러와서 고치지 않고 저장하면 다시 빈칸으로 보여요. 고장이 아니에요.</p></div>
+<div class="fix"><p class="q">버블 크기</p><p class="a">작게·보통·크게. 처음 값은 보통이에요. 누르기 어려우면 크게로 해요.</p></div>
+<p class="note">고급 칸(모델 이름)은 그대로 둬요. 잘못 고쳤으면 그 칸을 비우고 저장해요. 처음 값으로 돌아가요.</p>
+
+<h3>키 바꾸기</h3>
+<p>맨 위 <b>Groq API 키</b> 칸에 새 키를 붙여 넣고 <span class="b">저장</span>을 눌러요. <b><span class="sym">✓</span> Groq 키 확인 완료</b>가 보이면 돼요. 칸의 글자는 가려져 보여요. 보고 싶으면 <b>키 보이기</b>를 눌러요.</p>
+<div class="box warn">
+  <div class="t">키는 비밀번호와 같아요</div>
+  <p>다른 사람에게 보여 주거나 보내지 마세요. 사진을 찍어 보낼 때도 키가 안 보이게 해요.</p>
+</div>
+
+<h2><span class="no">6</span>이럴 땐 이렇게</h2>
+<p class="note">버블을 쓰다 화면 아래에 잠깐 뜨는 글을 보고 찾아요.</p>
+<div class="fix"><p class="q">주황이 되고 "…(접근성을 켜면 바로 입력돼요)"</p><p class="a">접근성이 꺼져 있어요. 앱을 열어 <span class="b">접근성 켜기</span>를 해요. 앱에 <span class="sym">✓</span> 접근성 켜짐이라고 나오는데도 그러면, 폰 설정의 접근성에서 <b>받아쓰기 버블 (입력칸에 바로 넣기)</b>를 껐다가 다시 켜 봐요.</p></div>
+<div class="fix"><p class="q">주황이 되고 "입력칸을 찾지 못해…"</p><p class="a">버블을 누르기 전에 글을 쓸 칸을 눌러 커서가 깜빡이게 해요. 비밀번호 칸에는 넣지 않아요. 그동안은 길게 눌러 붙여넣기 해요.</p></div>
+<div class="fix"><p class="q">버블이 안 보여요, 가끔 사라져요</p><p class="a">앱을 한 번 열면 다시 나와요. 안 나오면 <span class="b">버블 켜기</span>를 눌러요. 자주 사라지면 앱의 <span class="b">배터리 최적화에서 빼기</span>를 하고, 갤럭시는 <span class="b">설정</span> <span class="to">→</span> <span class="b">배터리</span> <span class="to">→</span> <span class="b">백그라운드 사용 제한</span> <span class="to">→</span> <span class="b">절전 예외 앱</span>에 받아쓰기 버블을 넣어요.</p></div>
+<div class="fix"><p class="q">"너무 짧아요…"</p><p class="a">누르고, 말하고, 다시 눌러요. 너무 빨리 두 번 누르면 이렇게 떠요.</p></div>
+<div class="fix"><p class="q">"소리가 거의 들리지 않았어요" 또는 "알아들은 말이 없어요"</p><p class="a">마이크 가까이에서 또박또박 다시 말해요. 계속 그러면 마이크를 손으로 가리지 않았는지, 빠른 설정에서 마이크가 막혀 있지 않은지 봐요.</p></div>
+<div class="fix"><p class="q">"녹음을 시작하지 못했어요…"</p><p class="a">전화 중이거나 다른 앱이 마이크를 쓰고 있어요. 그 일을 끝낸 뒤 다시 눌러요.</p></div>
+<div class="fix"><p class="q">"인터넷 연결을 확인해 주세요."</p><p class="a">와이파이나 데이터가 켜져 있는지 보고 다시 해요.</p></div>
+<div class="fix"><p class="q">"Groq API 키가 올바르지 않아요…"</p><p class="a">키를 다시 붙여 넣고 저장해요(5번의 키 바꾸기).</p></div>
+<div class="fix"><p class="q">"Groq 사용 한도를 넘었어요…"</p><p class="a">무료로 쓸 수 있는 양을 넘었어요. 잠시 뒤에 다시 해요.</p></div>
+<div class="fix"><p class="q">"…받아쓴 원문을 넣었어요"</p><p class="a">고장이 아니에요. AI가 고친 글이 이상하거나 고치지 못해서, 받아쓴 그대로를 대신 넣은 거예요. 손으로 고쳐요.</p></div>
+<div class="fix"><p class="q">"…Claude 키를 넣거나 다듬기 엔진을 Groq로 바꿔 주세요"</p><p class="a">다듬기 엔진이 Claude인데 Claude 키가 없어요. 다듬기 엔진에서 <b>Groq (빠름)</b>을 고르고 저장해요.</p></div>
+<div class="fix"><p class="q">"…키에 쓸 수 없는 글자가 섞여 있어요"</p><p class="a">키를 복사할 때 다른 글자가 같이 들어갔어요. 키를 다시 복사해서 붙여 넣고 저장해요.</p></div>
+<div class="fix"><p class="q">그 밖의 일</p><p class="a">나온 화면을 사진으로 찍어 두고, 도와주는 사람에게 보여 줘요. 키가 보이지 않게 찍어요.</p></div>
+
+<h2>알아 두기</h2>
+<ul>
+  <li>말한 목소리와 받아쓴 글은 <b>Groq(미국 회사)</b>로 가서 처리돼요. 다듬기 엔진을 Claude로 고르면 <b>Anthropic(미국 회사)</b>으로도 가요.</li>
+  <li>비밀번호, 주민등록번호, 카드 번호는 말하지 마세요. 다른 사람의 비밀이 담긴 말도 조심해요.</li>
+  <li>Groq는 무료로 쓸 수 있는 양이 정해져 있어요.</li>
+  <li>마지막으로 받아쓴 글은 복사된 채로 남아요. 다른 곳에 한 번 더 붙여 넣을 수 있어요. 그 대신 전에 복사해 둔 것은 지워져요.</li>
+  <li>새 판을 받으면 지우지 말고 그 위에 설치해요. 키와 단어장, 설정이 그대로 남아요. 설치가 안 되면 도와주는 사람에게 알려요.</li>
+</ul>
+<div class="box ok">
+  <div class="t">이제 써 보세요</div>
+  <p>글을 쓸 때 버블을 눌러 말해 보세요.</p>
+</div>
+
+</body>
+</html>

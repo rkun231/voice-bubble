@@ -8,3 +8,9 @@ local.properties
 
 # 설치 파일(저장소 대신 Releases 로 나눠 줍니다)
 *.apk
+
+# Claude Code 개인 설정(올리지 않음)
+.claude/
+
+# 구글 드라이브에 올릴 묶음(설치 파일과 안내서 사본)
+드라이브용/

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>받아쓰기 버블 사용법 (아이폰)</title>
+<!--
+  아이폰 받아쓰기(단축어 + Scriptable) 매일 쓰는 법입니다. 만드는 법은 '단축어 만들기.md'에 있습니다.
+  이 파일을 고친 뒤 PDF를 다시 만듭니다(voice-bubble-android README 개발자용 메모와 같은 방법).
+  모양은 안드로이드 '받아쓰기 버블 설치 안내.html'과 맞췄습니다. 페이지 크기는 폰 화면에 맞춘 100mm x 178mm입니다.
+  voice-bubble-android\ios\ 에 같은 사본을 둡니다.
+-->
+<style>
+  @page { size: 100mm 178mm; margin: 8mm 7mm 10mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    font-size: 11.5pt; line-height: 1.6; color: #1f2933;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .cover { padding-top: 8mm; }
+  .tag {
+    display: inline-block; font-size: 10pt; font-weight: 700; color: #fff;
+    background: #1f2933; border-radius: 99px; padding: 0.4mm 3mm;
+  }
+  h1 { font-size: 23pt; line-height: 1.25; margin: 4mm 0 3mm; letter-spacing: -0.5pt; }
+  .lead { font-size: 12.5pt; margin-bottom: 5mm; }
+  h2 {
+    break-before: page; font-size: 16pt; line-height: 1.3; margin: 0 0 3.5mm;
+    padding-bottom: 2mm; border-bottom: 2.2px solid #1f2933; letter-spacing: -0.3pt;
+  }
+  h2 .no {
+    display: inline-block; width: 7.5mm; height: 7.5mm; line-height: 7.5mm; text-align: center;
+    border-radius: 50%; background: #2554c7; color: #fff; font-size: 12pt; margin-right: 2mm;
+  }
+  h3 { font-size: 12.5pt; margin: 4.5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  .b {
+    display: inline-block; border: 1.4px solid #1f2933; border-radius: 99px;
+    padding: 0 2.3mm; margin: 0.3mm 0; font-weight: 700; line-height: 1.5;
+    background: #fff; white-space: nowrap;
+  }
+  .to { color: #6b7280; margin: 0 0.8mm; }
+  .f {
+    font-family: Consolas, "Malgun Gothic", monospace; font-size: 10.5pt;
+    background: #eef0f3; border-radius: 1mm; padding: 0 1mm;
+  }
+  ol.steps { list-style: none; margin: 0 0 2mm; padding: 0; counter-reset: s; }
+  ol.steps > li {
+    counter-increment: s; position: relative; padding-left: 8.5mm; margin: 0 0 3mm;
+    break-inside: avoid;
+  }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 0.4mm;
+    width: 6.2mm; height: 6.2mm; line-height: 6.2mm; border-radius: 50%;
+    background: #1f2933; color: #fff; font-size: 10pt; font-weight: 700; text-align: center;
+  }
+  ul { margin: 1mm 0 2.5mm; padding-left: 5mm; }
+  ul li { margin-bottom: 1.2mm; }
+  .box { border-radius: 2.5mm; padding: 3mm 3.5mm; margin: 3mm 0; break-inside: avoid; }
+  .box > :last-child { margin-bottom: 0; }
+  .box .t { font-weight: 700; font-size: 12pt; margin-bottom: 1.5mm; }
+  .stop { background: #fdeceb; border: 1.6px solid #d93025; }
+  .warn { background: #fff5e0; border: 1.6px solid #e8a317; }
+  .case { background: #f3f5f8; border: 1.2px solid #cfd5dd; }
+  .ok { background: #eaf6ee; border: 1.6px solid #2e9d58; }
+  .note { font-size: 10pt; color: #4b5563; margin-top: 1mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin: 2mm 0 3mm; }
+  th, td { border: 1px solid #cfd5dd; padding: 1.6mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #f3f5f8; }
+  tr { break-inside: avoid; }
+  .road {
+    list-style: none; padding: 0; margin: 1mm 0 0; font-size: 10.5pt;
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 4mm;
+  }
+  .road li { padding: 1.2mm 0; border-bottom: 1px dashed #cfd5dd; margin: 0; }
+  .road li b { display: inline-block; width: 5mm; color: #2554c7; }
+  .sym { font-family: "Segoe UI Symbol", "Malgun Gothic", sans-serif; }
+  .fix { border: 1.2px solid #cfd5dd; border-radius: 2.5mm; padding: 2mm 2.8mm; margin: 0 0 2mm; break-inside: avoid; }
+  .fix .q { font-weight: 700; margin-bottom: 0.6mm; font-size: 11pt; }
+  .fix .a { margin: 0; font-size: 10.5pt; line-height: 1.5; }
+  .glossary {
+    background: #eef0f3; border-radius: 1.5mm; padding: 2mm 3mm; margin: 1.5mm 0 1mm;
+    white-space: pre-line; font-size: 11pt;
+  }
+  .ex { border: 1.2px solid #cfd5dd; border-radius: 2.5mm; padding: 2.2mm 3mm; margin: 0 0 2.5mm; break-inside: avoid; }
+  .ex p { margin: 0; }
+  .ex p + p { margin-top: 1.2mm; }
+  .lab {
+    display: inline-block; font-size: 9pt; font-weight: 700; border-radius: 99px;
+    padding: 0 2mm; margin-right: 1.5mm; vertical-align: 0.3mm;
+  }
+  .say .lab { background: #eef0f3; color: #4b5563; }
+  .got .lab { background: #2e9d58; color: #fff; }
+  .got { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <span class="tag">아이폰</span>
+  <h1>받아쓰기 버블<br>사용법</h1>
+  <p class="lead">말하면 글자로 바꿔서 복사해 주는 단축어예요. 아이폰 뒷면을 두 번 톡톡 치고 말한 다음, 원하는 곳에 붙여 넣으면 돼요.</p>
+
+  <div class="box case">
+    <div class="t">한눈에 보기</div>
+    <ol class="steps">
+      <li>아이폰 뒷면을 <b>톡톡</b> 두 번 쳐요.</li>
+      <li>녹음 창이 뜨면 말해요.</li>
+      <li>다 말했으면 녹음 창의 <b>정지</b> 단추를 눌러요.</li>
+      <li><b>"복사했어요"</b> 알림이 뜨면, 입력 칸에 <span class="b">붙여넣기</span> 해요.</li>
+    </ol>
+  </div>
+
+  <p><span class="b">이렇게 생긴 글자</span>는 화면에서 찾아 누를 버튼이에요.</p>
+</section>
+
+<h2>차례</h2>
+<ol class="road">
+  <li><b>1</b>한 번 써 보기</li>
+  <li><b>2</b>시작하는 방법</li>
+  <li><b>3</b>이렇게 말해요</li>
+  <li><b>4</b>단어장 고치기</li>
+  <li><b>5</b>설정 바꾸기</li>
+  <li><b>6</b>이럴 땐 이렇게</li>
+</ol>
+<p style="margin-top:4mm">맨 끝에는 <b>알아 두기</b>가 있어요. 한 번은 꼭 읽어 주세요.</p>
+<div class="box case">
+  <div class="t">이 안내는</div>
+  <p>단축어를 다 만든 뒤에 보는 <b>사용법</b>이에요. 아직 안 만들었으면 '단축어 만들기' 설명서부터 해요.</p>
+</div>
+
+<h2><span class="no">1</span>한 번 써 보기</h2>
+<ol class="steps">
+  <li>글을 쓸 앱을 열어요. 카카오톡, 문자, 메모 어디든 돼요.</li>
+  <li>아이폰 <b>뒷면</b>을 손가락으로 <b>톡톡</b> 두 번 쳐요.
+    <div class="note">제어 센터 단추로도 시작할 수 있어요(2번).</div></li>
+  <li>녹음 창이 뜨면 평소처럼 말해요.</li>
+  <li>다 말했으면 녹음 창의 <b>정지</b> 단추를 눌러요.
+    <div class="note">녹음 창 모양은 아이폰마다 조금 달라요.</div></li>
+  <li>몇 초 기다리면 <b>"복사했어요: …"</b> 알림이 떠요. 알림에 보이는 글이 복사된 거예요.</li>
+  <li>입력 칸을 눌러요. 커서가 깜빡이는 곳을 한 번 더 눌러 <span class="b">붙여넣기</span>를 눌러요.</li>
+</ol>
+<div class="box ok">
+  <div class="t">글이 들어갔으면 성공이에요</div>
+  <p>마음에 안 드는 곳은 손으로 고치면 돼요.</p>
+</div>
+<p class="note">알림을 놓쳐도 괜찮아요. 글은 이미 복사돼 있어요.</p>
+
+<h2><span class="no">2</span>시작하는 방법</h2>
+<h3>가. 뒷면 두 번 톡톡</h3>
+<ul>
+  <li>뒷면 가운데 <b>사과 로고 근처</b>를 손가락 끝으로 <b>조금 세게, 빠르게</b> 두 번 쳐요.</li>
+  <li>두꺼운 케이스를 끼우면 잘 안 될 수 있어요.</li>
+</ul>
+<p class="note">켜는 곳: <span class="b">설정</span> <span class="to">→</span> <span class="b">손쉬운 사용</span> <span class="to">→</span> <span class="b">터치</span> <span class="to">→</span> <span class="b">뒷면 탭</span> <span class="to">→</span> <span class="b">이중 탭</span> <span class="to">→</span> <span class="b">받아쓰기</span></p>
+
+<h3>나. 제어 센터 단추</h3>
+<p>화면 오른쪽 위에서 아래로 쓸어내려 제어 센터를 열고, <b>받아쓰기</b> 단추를 눌러요. 뒷면 탭보다 확실하게 눌려요.</p>
+<div class="box case">
+  <div class="t">단추가 없으면 이렇게 넣어요</div>
+  <ol class="steps">
+    <li>제어 센터에서 왼쪽 위 <span class="b">+</span>를 눌러요.</li>
+    <li>아래쪽 <span class="b">제어 항목 추가</span>를 눌러요.</li>
+    <li><span class="b">단축어</span> <span class="to">→</span> <span class="b">선택</span> <span class="to">→</span> <span class="b">받아쓰기</span>를 눌러요.</li>
+    <li>빈 곳을 누르면 끝나요.</li>
+  </ol>
+</div>
+
+<h3>다. 동작 버튼 (iPhone 15 Pro부터)</h3>
+<p><span class="b">설정</span> <span class="to">→</span> <span class="b">동작 버튼</span> <span class="to">→</span> <span class="b">단축어</span> <span class="to">→</span> <span class="b">받아쓰기</span>로 맞추면, 옆의 동작 버튼을 꾹 눌러 시작해요.</p>
+
+<h3>라. 단축어 앱</h3>
+<p>단축어 앱에서 <b>받아쓰기</b> 칸을 눌러도 돼요.</p>
+
+<h2><span class="no">3</span>이렇게 말해요</h2>
+<ul>
+  <li>평소 말하듯 또박또박 말해요. <b>'음', '어'</b> 같은 말은 저절로 빠져요.</li>
+  <li>말하다 고치면 <b>고친 말만</b> 남아요.</li>
+  <li>날짜, 시간, 돈, 조문, 사건번호는 <b>숫자</b>로 적어요. '한 번', '두 사람' 같은 말은 그대로 둬요.</li>
+  <li>질문을 말해도 <b>대답하지 않고</b> 그대로 적어요.</li>
+  <li>한 번에 너무 길게 말하지 말고 나눠서 말해요.</li>
+</ul>
+<h3>이렇게 바뀌어요</h3>
+<div class="ex">
+  <p class="say"><span class="lab">말한 것</span>음 소멸 시요가 언제 완성되는지 어 알려 줄래</p>
+  <p class="got"><span class="lab">적힌 것</span>소멸시효가 언제 완성되는지 알려 줄래?</p>
+</div>
+<div class="ex">
+  <p class="say"><span class="lab">말한 것</span>어 피고 측 준비 서면은 삼월 오일까지 아 아니 삼월 칠일까지 내면 돼요</p>
+  <p class="got"><span class="lab">적힌 것</span>피고 측 준비서면은 3월 7일까지 내면 돼요.</p>
+</div>
+<div class="ex">
+  <p class="say"><span class="lab">말한 것</span>이천이십오 가합 천이백삼십사 사건 기일이 언제예요</p>
+  <p class="got"><span class="lab">적힌 것</span>2025가합1234 사건 기일이 언제예요?</p>
+</div>
+<p class="note">첫 번째는 단어장에 '소멸시효'를 적어 둔 경우예요(4번). 띄어쓰기가 조금 달라도 맞춤법에 맞으면 괜찮아요. '알려 줄래'와 '알려줄래'는 둘 다 맞아요.</p>
+
+<h2><span class="no">4</span>단어장 고치기</h2>
+<p>이름이나 전문 용어가 자꾸 틀리게 적히면 <b>단어장</b>에 적어요. 한 번 적어 두면 받아쓸 때마다 저절로 써요. 그래서 <b>낱말을 더하거나 고칠 때만</b> 들어가면 돼요.</p>
+<ol class="steps">
+  <li><span class="b">단축어</span> 앱을 열어요.</li>
+  <li><b>받아쓰기</b> 칸 오른쪽 위 <span class="b">⋯</span>(점 세 개)를 눌러요. 단축어를 만들 때 보던 화면이 나와요.</li>
+  <li>맨 위 <b>텍스트</b> 칸을 눌러 고쳐요.</li>
+  <li>왼쪽 위 <span class="b">&lt;</span>를 누르면 끝나요. 고친 것은 그대로 남아요.</li>
+</ol>
+<h3>적는 법</h3>
+<div class="glossary">소멸시효 &lt;- 소멸 시요, 소멸 시호
+가압류 &lt;- 가 압류
+준비서면
+홍길동</div>
+<ul>
+  <li>한 줄에 하나씩 적어요.</li>
+  <li>화살표(<span class="f">&lt;-</span>) 왼쪽은 <b>바르게 쓸 말</b>, 오른쪽은 <b>잘못 적히는 말</b>이에요. 여러 개면 쉼표로 나눠요.</li>
+  <li>잘못 적히는 말을 모르면 바른 말만 적어도 돼요.</li>
+  <li><b>자주 틀리는 말을 위쪽에</b> 적어요. 위쪽 몇 개는 받아쓸 때 힌트로도 써요.</li>
+  <li><span class="f">#</span>으로 시작하는 줄은 메모로 보고 건너뛰어요.</li>
+</ul>
+<p class="note">PC와 안드로이드 받아쓰기 버블도 같은 모양이라 그대로 붙여 넣어도 돼요. 길게 고칠 때는 PC에서 적어 카카오톡 '나와의 채팅'으로 보낸 뒤 복사해서 붙여 넣으면 편해요.</p>
+
+<h2><span class="no">5</span>설정 바꾸기</h2>
+<p>보통은 안 바꿔도 돼요. 바꿀 때는 단축어 앱 <span class="to">→</span> <b>받아쓰기</b>의 <span class="b">⋯</span> <span class="to">→</span> 위에서 넷째 <b>사전</b> 동작의 칸을 고쳐요. 칸이 없으면 <span class="b">새로운 항목 추가</span> <span class="to">→</span> <span class="b">텍스트</span>로 만들어요.</p>
+<div class="fix"><p class="q"><span class="f">분야</span> · 처음 값 <span class="f">법률</span></p><p class="a">그 분야 낱말 쪽으로 고쳐요. 값을 지워서 비우면 분야 없이 고쳐요.</p></div>
+<div class="fix"><p class="q"><span class="f">언어</span> · <span class="f">ko</span> / <span class="f">en</span> / <span class="f">auto</span></p><p class="a">한국어 / 영어 / 알아서 고르기. 처음 값은 한국어예요.</p></div>
+<div class="fix"><p class="q"><span class="f">다듬기</span> · <span class="f">켜기</span> / <span class="f">끄기</span></p><p class="a">끄면 AI 없이 단어장 바꾸기와 '음', '어' 빼기만 해요. 처음 값은 켜기예요.</p></div>
+<div class="fix"><p class="q"><span class="f">엔진</span> · <span class="f">groq</span> / <span class="f">claude</span></p><p class="a">다듬는 AI예요. 처음 값은 groq예요. claude는 Claude 키가 따로 필요하고 돈이 들어요.</p></div>
+
+<h3>키 넣기와 확인</h3>
+<p><span class="b">Scriptable</span> 앱에서 <b>받아쓰기</b>를 누르면 메뉴가 나와요.</p>
+<ul>
+  <li><span class="b">Groq 키 넣기</span>: 키를 새로 넣거나 바꿀 때</li>
+  <li><span class="b">키 확인하기</span>: <b><span class="sym">✓</span> Groq 키 확인 완료</b>가 나오면 정상이에요.</li>
+  <li><span class="b">닫기</span>: 메뉴를 닫아요.</li>
+</ul>
+<div class="box warn">
+  <div class="t">키는 비밀번호와 같아요</div>
+  <p>다른 사람에게 보여 주거나 보내지 마세요. 사진을 찍어 보낼 때도 키가 안 보이게 해요.</p>
+</div>
+
+<h2><span class="no">6</span>이럴 땐 이렇게</h2>
+<div class="fix"><p class="q">뒷면 탭이 될 때도 있고 안 될 때도 있어요</p><p class="a">사과 로고 근처를 조금 세게, 빠르게 두 번 쳐요. 그래도 답답하면 제어 센터 단추를 써요(2번).</p></div>
+<div class="fix"><p class="q">"복사했어요" 알림이 안 보여요</p><p class="a">글은 복사돼 있으니 붙여 넣어 봐요. 알림을 보려면 <span class="b">설정</span> <span class="to">→</span> <span class="b">알림</span> <span class="to">→</span> <span class="b">단축어</span>에서 알림을 허용해요.</p></div>
+<div class="fix"><p class="q">"Groq 키가 없어요", "Groq API 키가 올바르지 않아요"</p><p class="a">Scriptable 앱 <span class="to">→</span> <b>받아쓰기</b> <span class="to">→</span> <span class="b">Groq 키 넣기</span>로 키를 다시 넣어요(5번).</p></div>
+<div class="fix"><p class="q">"인터넷 연결을 확인해 주세요"</p><p class="a">와이파이나 데이터가 켜져 있는지 봐요.</p></div>
+<div class="fix"><p class="q">"Groq 사용 한도를 넘었어요"</p><p class="a">무료로 쓸 수 있는 양을 넘었어요. 잠시 뒤에 다시 해요.</p></div>
+<div class="fix"><p class="q">"알아들은 말이 없어요"</p><p class="a">마이크를 손으로 가리지 않았는지 보고 다시 말해요.</p></div>
+<div class="fix"><p class="q">"녹음이 너무 길어요"</p><p class="a">나눠서 말해요.</p></div>
+<div class="fix"><p class="q">알림에 "…받아쓴 원문을 복사했어요"</p><p class="a">고장이 아니에요. AI가 고친 글이 이상해서 받아쓴 그대로를 대신 복사한 거예요. 붙여 넣고 손으로 고쳐요.</p></div>
+<div class="fix"><p class="q">"녹음이 넘어오지 않았어요", "녹음을 읽지 못했어요"</p><p class="a">단축어 안의 동작이 바뀐 거예요. '단축어 만들기' 설명서 4번과 하나씩 맞춰 봐요.</p></div>
+<div class="fix"><p class="q">그 밖의 일</p><p class="a">나온 창을 사진으로 찍어 두고, 도와주는 사람에게 보여 줘요.</p></div>
+
+<h2>알아 두기</h2>
+<ul>
+  <li>말한 목소리와 받아쓴 글은 <b>Groq(미국 회사)</b>로 가서 처리돼요. 엔진을 claude로 바꾸면 <b>Anthropic(미국 회사)</b>으로도 가요.</li>
+  <li>비밀번호, 주민등록번호, 카드 번호는 말하지 마세요. 다른 사람의 비밀이 담긴 말도 조심해요.</li>
+  <li>Groq는 무료로 쓸 수 있는 양이 정해져 있어요.</li>
+  <li>키는 이 아이폰에만 저장돼요. 단축어를 남에게 공유하면 키는 안 가지만 <b>단어장은 같이 가요</b>. 공유하기 전에 단어장을 확인해요.</li>
+  <li>새 판이 나오면 '단축어 만들기' 설명서 2번대로 코드만 다시 넣어요. 단축어와 키는 그대로 써요.</li>
+</ul>
+<div class="box ok">
+  <div class="t">이제 써 보세요</div>
+  <p>글을 쓸 때 뒷면을 톡톡 치고 말해 보세요.</p>
+</div>
+
+</body>
+</html>
